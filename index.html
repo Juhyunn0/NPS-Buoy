@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NPS Buoy Project: End Effectors for Deploying and Retrieving Ocean Sensors</title>
+  <meta name="description"
+    content="NPS Buoy Project: end effectors for deploying and retrieving ocean sensors on a moored PowerBuoy. Stanford University with the Naval Postgraduate School.">
+  <meta name="keywords" content="Robotics, Ocean Sensing, Buoy, End Effector, Mooring, Sensor Deployment">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NPS Buoy Project">
+  <meta property="og:description"
+    content="End effectors for deploying and retrieving ocean sensors on a moored PowerBuoy">
+  <meta name="twitter:card" content="summary">
+  <!-- Browser toolbar color: the links bar from 1024px, the top edge of the cover video below that. -->
+  <meta name="theme-color" content="#14365e" media="(min-width: 1024px)">
+  <meta name="theme-color" content="#89a2b6">
+
+  <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg">
+
+  <!-- Every visit starts at the cover: the browser doesn't bring back the old scroll position on reload,
+       and a #section left in the address is dropped (the section tabs scroll without adding one). -->
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <!-- Change ?v= whenever index.css changes, so browsers that kept the old file fetch the new one (README.md). -->
+  <link rel="stylesheet" href="./static/css/index.css?v=513d367d">
+</head>
+
+<body>
+  <main>
+    <section class="hero is-link is-fullheight buoy-hero">
+      <!-- Cover video: fig/buoy teaser.mov, cropped right of the "NPS Buoy Project" lettering in the clip.
+           It plays by itself for every visitor, muted and on a loop: the script after this section starts it.
+           It has no autoplay attribute on purpose, because Safari in Low Power Mode draws its own large play
+           button over a video that has one. Phones (768px and narrower) get a portrait crop, so they download
+           less. scripts/build-media.sh makes the clips and the posters. -->
+      <div class="hero-video is-block-mobile" aria-hidden="true">
+        <video playsinline muted loop disablepictureinpicture disableremoteplayback>
+          <source src="./static/videos/teaser.mp4" type="video/mp4" media="(min-width: 769px)">
+          <source src="./static/videos/teaser-mobile.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="overlay"></div>
+
+      <!-- Paper / Video / Code bar. It shows at 1024px and wider; phones and tablets get the same links as
+           buttons under the names (.buoy-links below). All three are placeholders until they have an address:
+           for each, add href="..." to its <a> here and to its button below, and delete title="Coming soon"
+           from both. -->
+      <div class="hero-head is-hidden-touch">
+        <nav class="navbar buoy-bar" aria-label="Paper, video and code">
+          <div class="container is-size-5">
+            <div class="navbar-menu">
+              <div class="navbar-end">
+                <a class="navbar-item pl-4 pr-4" title="Coming soon">
+                  <span class="icon"><img src="./static/images/pdf.svg" alt="" width="24" height="24"></span>
+                  <span>Paper</span>
+                </a>
+                <a class="navbar-item pl-4 pr-4" title="Coming soon">
+                  <span class="icon"><img src="./static/images/youtube.svg" alt="" width="24" height="24"></span>
+                  <span>Video</span>
+                </a>
+                <a class="navbar-item pl-4 pr-4" title="Coming soon">
+                  <span class="icon"><img src="./static/images/github.svg" alt="" width="24" height="24"></span>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="hero-body">
+        <div class="container has-text-centered">
+          <p class="buoy-status">Ongoing project</p>
+          <h1 class="title publication-title buoy-title">NPS Buoy Project</h1>
+          <p class="subtitle publication-title buoy-subtitle">
+            <span>End Effectors for Deploying and Retrieving</span>
+            <span>Ocean Sensors on a Moored PowerBuoy</span>
+          </p>
+          <!-- Each name links to the person's homepage. The same address is on the photo and the name in
+               "Team and Collaborators" below; change all three when one moves. -->
+          <p class="buoy-authors">
+            <span class="author-block"><a href="https://juhyunn0.github.io/">Juhyun Jung</a>,</span>
+            <span class="author-block"><a href="https://profiles.stanford.edu/barbara-simpson">Barbara G. Simpson</a>,</span>
+            <span class="author-block"><a href="https://profiles.stanford.edu/halleh-balch">Halleh Balch</a>,</span>
+            <span class="author-block"><a href="https://bdml.stanford.edu/pmwiki/pmwiki.php/Profiles/MarkCutkosky">Mark Cutkosky</a></span>
+          </p>
+          <p class="buoy-affiliations">
+            <span class="author-block">Stanford University,</span>
+            <span class="author-block">with the Naval Postgraduate School</span>
+          </p>
+          <p class="buoy-contact">
+            <span class="nowrap">Corresponding contact:</span>
+            <span class="nowrap">Juhyun Jung (JJ) &ndash;</span>
+            <a class="nowrap" href="mailto:jj0523@stanford.edu">jj0523@stanford.edu</a>
+          </p>
+
+          <!-- The same three links as the bar above, as buttons below 1024px. -->
+          <nav class="publication-links buoy-links is-hidden-desktop" aria-label="Paper, video and code">
+            <span class="link-block">
+              <a class="external-link button is-normal is-rounded is-dark" title="Coming soon">
+                <span class="icon"><img src="./static/images/pdf.svg" alt="" width="24" height="24"></span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a class="external-link button is-normal is-rounded is-dark" title="Coming soon">
+                <span class="icon"><img src="./static/images/youtube.svg" alt="" width="24" height="24"></span>
+                <span>Video</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a class="external-link button is-normal is-rounded is-dark" title="Coming soon">
+                <span class="icon"><img src="./static/images/github.svg" alt="" width="24" height="24"></span>
+                <span>Code</span>
+              </a>
+            </span>
+          </nav>
+        </div>
+
+        <!-- Pause / play for the cover video. The script after this section shows it. -->
+        <button class="buoy-video-toggle" type="button" aria-label="Pause the cover video" hidden>
+          <svg class="buoy-icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M4 2.5h2.75v11H4zM9.25 2.5H12v11H9.25z" />
+          </svg>
+          <svg class="buoy-icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M5 2.25v11.5L13.75 8z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Section tabs: tablets and desktops (hidden at 768px and narrower).
+           Each tab links to the section below with the same id. -->
+      <div class="hero-foot is-hidden-mobile">
+        <nav class="tabs is-boxed is-fullwidth buoy-tabs" aria-label="Sections">
+          <ul>
+            <li><a href="#powerbuoy">The PowerBuoy</a></li>
+            <li><a href="#deployment">Sensor Deployment</a></li>
+            <li><a href="#retrieval">Sensor Retrieval</a></li>
+            <li><a href="#team">Team &amp; Collaborators</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <script>
+      // Cover video (the same script as on Swim-out-of-Sim). It starts the clip for every visitor; the round
+      // button pauses and resumes it.
+      // - The poster is made from the clip for this screen size (the same test as the first <source>).
+      // - Safari on a Mac or iPhone in Low Power Mode plays no video until the visitor clicks or taps, but it
+      //   still plays an MP4 shown as an image, so there the clip plays as an image laid over the video.
+      //   Pausing it shows the still poster; pressing play then switches to the video itself, which Safari
+      //   allows after that click.
+      // - Other browsers that hold video back start the clip at the first click or tap anywhere on the page.
+      (function () {
+        var video = document.querySelector('.buoy-hero .hero-video video');
+        var button = document.querySelector('.buoy-video-toggle');
+        if (!video || !button) return;
+
+        var desktop = window.matchMedia('(min-width: 769px)').matches;
+        var clip = desktop ? './static/videos/teaser.mp4' : './static/videos/teaser-mobile.mp4';
+        var poster = desktop ? './static/images/cover-poster.webp' : './static/images/cover-poster-mobile.webp';
+        video.poster = poster;
+
+        var pausedByVisitor = false;
+        var imageClip = null;               // the <picture> that shows the clip as an image, in Safari
+        var triedImageClip = false;
+        var videoSources = null;            // the video's <source>s, set aside while the image clip is up
+
+        function isPlaying() {
+          return imageClip ? !pausedByVisitor : !video.paused;
+        }
+
+        function showState() {
+          var playing = isPlaying();
+          button.classList.toggle('is-paused', !playing);
+          button.setAttribute('aria-label', playing ? 'Pause the cover video' : 'Play the cover video');
+        }
+
+        // While the image clip is up, the video underneath needs no download of its own.
+        function setVideoSourcesAside() {
+          videoSources = [].slice.call(video.querySelectorAll('source'));
+          videoSources.forEach(function (source) { video.removeChild(source); });
+          video.load();                     // stops the download; the poster stays
+        }
+
+        function restoreVideoSources() {
+          if (!videoSources) return;
+          videoSources.forEach(function (source) { video.appendChild(source); });
+          videoSources = null;
+          video.load();
+        }
+
+        function removeImageClip() {
+          if (imageClip.parentNode) imageClip.parentNode.removeChild(imageClip);
+          imageClip = null;
+          restoreVideoSources();
+        }
+
+        // <picture> picks the MP4 only in browsers that can show one as an image (Safari). The others pick
+        // the poster; the picture is then taken away again, and the first click or tap starts the video.
+        function showImageClip() {
+          var picture = document.createElement('picture');
+          var source = document.createElement('source');
+          var img = document.createElement('img');
+          source.type = 'video/mp4';
+          source.srcset = clip;
+          img.alt = '';
+          picture.appendChild(source);
+          picture.appendChild(img);
+          function giveUp() {
+            if (imageClip !== picture) return;
+            removeImageClip();
+            showState();
+          }
+          img.addEventListener('load', function check() {
+            if (!picture.querySelector('source')) return;
+            img.removeEventListener('load', check);
+            if (img.currentSrc.indexOf('.mp4') === -1) giveUp();
+          });
+          img.addEventListener('error', giveUp);
+          img.src = poster;                 // set last, so the browser picks between the MP4 and this poster once
+          video.parentNode.appendChild(picture);
+          imageClip = picture;
+          setVideoSourcesAside();
+          showState();
+        }
+
+        function play() {
+          var started = video.play();
+          if (started && started.catch) {
+            started.catch(function (error) {
+              if (error && error.name === 'NotAllowedError' && !pausedByVisitor && !triedImageClip) {
+                triedImageClip = true;
+                showImageClip();
+              }
+              showState();
+            });
+          }
+        }
+
+        function resume() {
+          if (!imageClip && !pausedByVisitor && video.paused) play();
+        }
+
+        video.addEventListener('play', showState);
+        video.addEventListener('pause', showState);
+
+        button.addEventListener('click', function () {
+          if (imageClip && !pausedByVisitor) {
+            var source = imageClip.querySelector('source');
+            if (source) imageClip.removeChild(source);
+            pausedByVisitor = true;
+            showState();
+          } else if (imageClip || video.paused) {
+            if (imageClip) removeImageClip();
+            pausedByVisitor = false;
+            play();
+            showState();
+          } else {
+            pausedByVisitor = true;
+            video.pause();
+          }
+        });
+
+        function onFirstGesture(event) {
+          if (!button.contains(event.target)) resume();
+        }
+        document.addEventListener('click', onFirstGesture, true);
+        document.addEventListener('touchend', onFirstGesture, true);
+        video.addEventListener('playing', function () {
+          document.removeEventListener('click', onFirstGesture, true);
+          document.removeEventListener('touchend', onFirstGesture, true);
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) resume();
+        });
+        window.addEventListener('pageshow', function (event) {
+          if (event.persisted) resume();
+        });
+
+        play();
+        showState();
+        button.hidden = false;
+      })();
+    </script>
+
+    <script>
+      // Section tabs: scroll to the section (gliding, unless the visitor asks for reduced motion) without
+      // putting #section in the address, so a reload or a bookmark still opens at the cover. Focus moves to
+      // the section's heading. A click with a modifier key (to open a new tab) is left to the browser.
+      (function () {
+        var links = document.querySelectorAll('.buoy-tabs a[href^="#"]');
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function (event) {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            var section = document.getElementById(this.getAttribute('href').slice(1));
+            if (!section) return;
+            event.preventDefault();
+            section.scrollIntoView();
+            var heading = section.querySelector('h2');
+            if (heading) {
+              heading.setAttribute('tabindex', '-1');
+              heading.focus({ preventScroll: true });
+            }
+          });
+        }
+      })();
+    </script>
+
+    <!-- Overview: fig/buoy overview.png with its caption, then what the project is about. -->
+    <section class="section buoy-section" id="overview">
+      <div class="container">
+        <!-- Each figure links to its largest image, so phone visitors can tap it and zoom in on the labels. -->
+        <figure class="buoy-teaser">
+          <a class="buoy-zoom" href="./static/images/fig-overview-2688.webp">
+          <picture>
+            <source type="image/webp"
+              srcset="./static/images/fig-overview-960.webp 960w, ./static/images/fig-overview-1344.webp 1344w,
+                      ./static/images/fig-overview-2016.webp 2016w, ./static/images/fig-overview-2688.webp 2688w"
+              sizes="(min-width: 1408px) 1344px, (min-width: 1216px) 1152px, (min-width: 1024px) 960px, calc(100vw - 48px)">
+            <img src="./static/images/fig-overview-1344.jpg" width="1344" height="514" loading="lazy" decoding="async"
+              alt="The 24/7 Ocean-Sensing Buoy. Left: the buoy lying on its side on shore, held in slings by a Marine
+              Travelift, with its solar panels and yellow hull in view. Center: the buoy moored at sea. Right: a
+              drawing of the buoy with its parts labeled: equipment mast, two wind turbines, solar panels, waterline
+              and marine batteries.">
+          </picture>
+          </a>
+          <figcaption>
+            The 24/7 ocean-sensing PowerBuoy. Left: on shore, held in slings by a travel lift. Center: moored at
+            sea. Right: its main parts: the equipment mast with two wind turbines, solar panels around the upper
+            hull, the waterline, and marine batteries in the long hull below it.
+          </figcaption>
+        </figure>
+        <!-- DRAFT: the paragraph below is written from the figures and the project summary; edit freely. -->
+        <p class="buoy-lead">
+          The NPS/OPT/AT&amp;T PowerBuoy is a moored buoy that senses the ocean around the clock, powered by its own
+          solar panels and wind turbines. Ocean sensors have to be deployed on and around the buoy and later
+          retrieved. This project designs an end effector for each step: one inspired by the mooring hook, for
+          deploying sensors, and one inspired by cut-and-hold pruners, for retrieving them.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sections, in the order of the tabs. -->
+    <section class="section buoy-section" id="powerbuoy">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">The PowerBuoy</h2>
+        <div class="content buoy-prose">
+          <p>
+            The PowerBuoy is 62.0&nbsp;ft (18.9&nbsp;m) tall, and 29.0&nbsp;ft (8.85&nbsp;m) of it stands above the
+            waterline. Solar panels and two wind turbines charge the marine batteries in its lower hull, so the buoy
+            can keep its sensors running day and night. It is moored in 230&nbsp;ft (70&nbsp;m) of water by three
+            mooring legs, each a mooring cable that becomes anchor chain on its way down to an anchor, with a
+            lighted float on each leg.
+          </p>
+        </div>
+        <figure class="buoy-figure">
+          <a class="buoy-zoom" href="./static/images/fig-views-1022.webp">
+          <picture>
+            <source type="image/webp"
+              srcset="./static/images/fig-views-960.webp 960w, ./static/images/fig-views-1022.webp 1022w"
+              sizes="(min-width: 1024px) 960px, calc(100vw - 48px)">
+            <img src="./static/images/fig-views-960.jpg" width="960" height="558" loading="lazy" decoding="async"
+              alt="Three views of the NPS/OPT/AT&amp;T PowerBuoy. Left: a drawing of the PowerBuoy, 62.0 ft (18.9 m)
+              tall, 29.0 ft (8.85 m) of it above the waterline, next to the NPS crest. Right: a side view of one
+              mooring leg in water 230 ft (70 m) deep, from the buoy past a lighted float down to the seabed; the
+              upper part is mooring cable and the lower part is anchor chain leading to the anchor. Inset: all three
+              mooring legs, spread around the PowerBuoy, each with a lighted float.">
+          </picture>
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section buoy-section" id="deployment">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">Sensor Deployment</h2>
+        <!-- DRAFT: edit to describe the deployment end effector in more detail. -->
+        <div class="content buoy-prose">
+          <p>
+            A mooring hook lets a boater pass a line through a buoy&rsquo;s ring and latch it there, from the end of
+            a pole, in a single push. Our end effector for deploying sensors borrows this push-to-latch motion.
+            Below, the mooring hook at work, and our first prototype tested by hand in a water tank.
+          </p>
+        </div>
+        <!-- Section clips play muted and on a loop while they are on screen (the script at the end of the page).
+             The mooring-hook clip is a third-party video (its corner carries the author's handle); add its
+             source here if you keep it. -->
+        <div class="buoy-clips is-pair">
+          <figure class="buoy-clip">
+            <video class="buoy-autoclip" muted loop playsinline controls preload="none" disablepictureinpicture
+              controlslist="nodownload noplaybackrate" width="720" height="1198"
+              poster="./static/images/mooring-hook-poster.webp"
+              aria-label="Animation and footage of a mooring hook: pushed onto a buoy's ring, it threads a line through the ring and closes its latch.">
+              <source src="./static/videos/mooring-hook.mp4" type="video/mp4">
+            </video>
+            <figcaption><span class="buoy-clip-label">Inspiration</span>How a mooring hook works</figcaption>
+          </figure>
+          <figure class="buoy-clip">
+            <video class="buoy-autoclip" muted loop playsinline controls preload="none" disablepictureinpicture
+              controlslist="nodownload noplaybackrate" width="720" height="1280"
+              poster="./static/images/tank-test-poster.webp"
+              aria-label="Seen from above, a person tests the deployment prototype by hand at the bottom of a shallow water tank: a white frame with a red latch, tied to a black cable.">
+              <source src="./static/videos/tank-test.mp4" type="video/mp4">
+            </video>
+            <figcaption><span class="buoy-clip-label">Prototype</span>First tests in a water tank</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section buoy-section" id="retrieval">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">Sensor Retrieval</h2>
+        <!-- DRAFT: edit to describe the retrieval end effector in more detail. -->
+        <div class="content buoy-prose">
+          <p>
+            Cut-and-hold pruners cut a stem and keep their grip on the cut piece, so nothing falls once it is free.
+            Our end effector for retrieving sensors follows the same idea: it cuts a sensor free and holds on to it in
+            the same motion, so the sensor cannot drop away into the water.
+          </p>
+        </div>
+        <!-- A third-party clip; add its source here if you keep it. -->
+        <div class="buoy-clips is-single">
+          <figure class="buoy-clip">
+            <video class="buoy-autoclip" muted loop playsinline controls preload="none" disablepictureinpicture
+              controlslist="nodownload noplaybackrate" width="1280" height="880"
+              poster="./static/images/pruner-poster.webp"
+              aria-label="A long-reach pruner with red jaws closes on a stem among leaves, cuts it and carries the cut piece away.">
+              <source src="./static/videos/pruner.mp4" type="video/mp4">
+            </video>
+            <figcaption><span class="buoy-clip-label">Inspiration</span>A cut-and-hold pole pruner</figcaption>
+          </figure>
+        </div>
+        <p class="buoy-note">Design in progress</p>
+      </div>
+    </section>
+
+    <!-- Team and collaborators. Each person's photo and name link to their homepage (the team's addresses are
+         also on the names on the cover; change both when one moves). The photo's link is skipped by the Tab key
+         and by screen readers, so each person is one link for them. Photos are square JPEGs in
+         static/images/people/; README.md says how to add or change one. -->
+    <section class="section buoy-section" id="team">
+      <div class="container is-max-desktop">
+        <h2 class="title is-1 has-text-centered">Team and Collaborators</h2>
+        <ul class="buoy-people">
+          <li>
+            <a class="buoy-person-photo" href="https://juhyunn0.github.io/" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/juhyun-jung.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://juhyunn0.github.io/">Juhyun Jung</a>
+            <span class="buoy-dept">Mechanical Engineering</span>
+          </li>
+          <li>
+            <a class="buoy-person-photo" href="https://profiles.stanford.edu/barbara-simpson" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/barbara-simpson.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://profiles.stanford.edu/barbara-simpson">Barbara G. Simpson</a>
+            <span class="buoy-dept">Civil and Environmental Engineering</span>
+          </li>
+          <li>
+            <a class="buoy-person-photo" href="https://profiles.stanford.edu/halleh-balch" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/halleh-balch.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://profiles.stanford.edu/halleh-balch">Halleh Balch</a>
+            <span class="buoy-dept">Oceans</span>
+          </li>
+          <li>
+            <a class="buoy-person-photo" href="https://bdml.stanford.edu/pmwiki/pmwiki.php/Profiles/MarkCutkosky" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/mark-cutkosky.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://bdml.stanford.edu/pmwiki/pmwiki.php/Profiles/MarkCutkosky">Mark Cutkosky</a>
+            <span class="buoy-dept">Mechanical Engineering</span>
+          </li>
+        </ul>
+
+        <h3 class="title is-3 has-text-centered buoy-subheading">Collaborators</h3>
+        <ul class="buoy-people is-three">
+          <li>
+            <a class="buoy-person-photo" href="https://profiles.stanford.edu/barbara-block" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/barbara-block.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://profiles.stanford.edu/barbara-block">Barbara Block</a>
+            <span class="buoy-dept">Oceans</span>
+          </li>
+          <li>
+            <a class="buoy-person-photo" href="https://profiles.stanford.edu/hae-young-noh" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/hae-young-noh.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://profiles.stanford.edu/hae-young-noh">Hae Young Noh</a>
+            <span class="buoy-dept">Civil and Environmental Engineering</span>
+          </li>
+          <li>
+            <a class="buoy-person-photo" href="https://profiles.stanford.edu/kristen-davis" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/kristen-davis.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://profiles.stanford.edu/kristen-davis">Kristen Davis</a>
+            <span class="buoy-dept">Oceans</span>
+          </li>
+          <li>
+            <a class="buoy-person-photo" href="https://profiles.stanford.edu/manu-prakash" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/manu-prakash.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://profiles.stanford.edu/manu-prakash">Manu Prakash</a>
+            <span class="buoy-dept">Bioengineering</span>
+          </li>
+          <li>
+            <a class="buoy-person-photo" href="https://profiles.stanford.edu/stephen-monismith" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/people/stephen-monismith.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://profiles.stanford.edu/stephen-monismith">Stephen Monismith</a>
+            <span class="buoy-dept">Civil and Environmental Engineering</span>
+          </li>
+          <li>
+            <a class="buoy-person-photo is-crest" href="https://nps.edu/" tabindex="-1" aria-hidden="true">
+              <img src="./static/images/nps-crest.webp" alt="" width="186" height="128" loading="lazy" decoding="async"></a>
+            <a href="https://nps.edu/">Naval Postgraduate School</a>
+            <span class="buoy-dept">Monterey, California</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <p>
+          Website template adapted from <a href="https://juhyunn0.github.io/SWIRL/">Swim-out-of-Sim</a>,
+          <a href="https://umi-under-water.github.io/">UMI-Underwater</a>,
+          <a href="https://umi-on-legs.github.io/">UMI on Legs</a>, and <a href="https://nerfies.github.io/">Nerfies</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Section clips: each plays, muted and on a loop, while at least a third of it is on screen, and pauses
+    // when scrolled away, so only the clips in view download and play. A clip the visitor pauses stays paused.
+    // Visitors who ask for reduced motion start the clips themselves with the controls.
+    (function () {
+      var clips = document.querySelectorAll('video.buoy-autoclip');
+      if (!clips.length) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return;
+
+      function watchPauses(clip) {
+        clip.addEventListener('pause', function () {
+          if (!clip.pausedByScroll) clip.pausedByVisitor = true;
+          clip.pausedByScroll = false;
+        });
+        clip.addEventListener('play', function () { clip.pausedByVisitor = false; });
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var clip = entry.target;
+          if (entry.isIntersecting) {
+            if (clip.pausedByVisitor || !clip.paused) return;
+            var started = clip.play();
+            if (started && started.catch) started.catch(function () {});   // held back: the controls stay
+          } else if (!clip.paused) {
+            clip.pausedByScroll = true;
+            clip.pause();
+          }
+        });
+      }, { threshold: 0.33 });
+
+      for (var i = 0; i < clips.length; i++) {
+        watchPauses(clips[i]);
+        observer.observe(clips[i]);
+      }
+    })();
+  </script>
+</body>
+
+</html>

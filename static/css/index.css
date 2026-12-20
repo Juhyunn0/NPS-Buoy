@@ -1,0 +1,660 @@
+/* ==========================================================================
+   NPS Buoy Project page
+   Base styles follow the Swim-out-of-Sim / UMI-Underwater / Nerfies template (Bulma 0.9.1).
+   ========================================================================== */
+
+:root {
+  --title-font: 'Google Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --body-font: 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --navy: #14365e;                  /* links bar and section tabs (NPS navy) */
+  --buoy-yellow: #f5c518;           /* the buoy's hull; small accents only */
+  --ink-soft: #4a4a4a;              /* captions; 8.9:1 on white */
+  --ink-muted: #616161;             /* departments under names; 6.2:1 on white */
+  --link: #2160c4;                  /* 5.9:1 on white (WCAG AA) */
+}
+
+body {
+  font-family: var(--body-font);
+}
+
+.publication-title {
+  font-family: var(--title-font);
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+
+/* The background is the cover poster's average color, shown until the poster loads. */
+.hero.is-link.buoy-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #738d9e;
+}
+
+.hero.is-fullheight.buoy-hero {
+  min-height: 100vh;
+  min-height: 100svh;               /* fits under mobile browser toolbars */
+}
+
+.buoy-hero .hero-body {
+  position: relative;               /* holds the video's pause button */
+  padding-top: clamp(1.5rem, 4vh, 3rem);
+  padding-top: clamp(1.5rem, 4svh, 3rem);
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
+  padding-bottom: clamp(1.5rem, 4svh, 3rem);
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+/* The clip is hazy and light, so the darkening is strongest behind the text (45%) and fades to
+   15% at the edges, where the buoy and the ship show through; soft text shadows keep the white
+   text readable. */
+.overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: radial-gradient(ellipse 65% 60% at 50% 50%,
+      rgba(4, 18, 36, 0.45) 0%, rgba(4, 18, 36, 0.3) 50%, rgba(4, 18, 36, 0.15) 100%);
+  z-index: 1;
+}
+
+.hero-body,
+.hero-head,
+.hero-foot {
+  z-index: 2;                       /* text above the overlay */
+}
+
+.buoy-title,
+.buoy-subtitle,
+.buoy-authors,
+.buoy-affiliations,
+.buoy-contact {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0.9em rgba(0, 0, 0, 0.35);
+}
+
+/* "Ongoing project" badge above the title. */
+.buoy-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-bottom: clamp(0.5rem, 2.2svh, 1.25rem);
+  padding: 0.3em 0.95em 0.3em 0.8em;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background-color: rgba(4, 18, 36, 0.45);
+  color: #fff;
+  font-family: var(--title-font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.buoy-status::before {
+  content: '';
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background-color: var(--buoy-yellow);
+  box-shadow: 0 0 0 0.2em rgba(245, 197, 24, 0.3);
+}
+
+@media screen and (min-width: 769px) {
+  .buoy-status {
+    font-size: 1rem;
+  }
+}
+
+/* Title and subtitle sizes are in cqi (percent of this container's width), so they fit
+   whatever padding and container width Bulma gives each breakpoint. On short screens an svh
+   cap takes over, so the title, names and links still fit the first screen. */
+.buoy-hero .hero-body > .container {
+  container-type: inline-size;
+}
+
+/* "NPS Buoy Project" is 8.1em wide in Google Sans 600, so 10cqi makes it about 81% of the
+   width: wide enough to lead, narrow enough to leave the buoy (left) and the ship (right) in
+   view on wide screens. It may still wrap, balanced, for readers who widen letter spacing. */
+.buoy-title.title {
+  font-size: clamp(2.5rem, min(9vw, max(17vh, 4rem)), 9rem);    /* browsers without container units */
+  font-size: min(9rem, 10cqi, max(17svh, 4rem));
+  line-height: 1.125;
+  text-wrap: balance;
+}
+
+/* Phones and portrait tablets: the full width (12cqi is about 97% of it), so the title stays
+   about twice the size of the subtitle under it. */
+@media screen and (max-width: 768px) {
+  .buoy-title.title {
+    font-size: clamp(2rem, 11.5vw, 9rem);                        /* browsers without container units */
+    font-size: min(9rem, 12cqi, max(17svh, 4rem));
+  }
+}
+
+/* Two phrases, one per line from tablet width up. Phones get 1.35rem and a balanced wrap. */
+.buoy-subtitle.subtitle {
+  font-size: clamp(1.35rem, min(4.6vw - 0.6rem, 5.5vh), 3rem);  /* browsers without container units */
+  font-size: clamp(1.35rem, min(4.5cqi, 5.5svh), 3rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@media screen and (min-width: 769px) {
+  .buoy-subtitle.subtitle {
+    font-size: clamp(1.6rem, min(4.6vw - 0.6rem, 5.5vh), 3rem);  /* browsers without container units */
+    font-size: clamp(1.6rem, min(4.5cqi, 5.5svh), 3rem);
+  }
+}
+
+/* One block per phrase: Chrome does not balance lines that follow a <br>. */
+.buoy-subtitle > span {
+  display: block;
+}
+
+/* Names, affiliation and contact, styled as on Swim-out-of-Sim: italic, 1.5rem / 1.2rem, and
+   1.25rem / 1rem on phones. */
+.buoy-authors,
+.buoy-affiliations,
+.buoy-contact {
+  font-style: italic;
+  opacity: 0.95;
+  text-wrap: balance;
+}
+
+.buoy-authors {
+  font-size: 1.25rem;
+}
+
+.buoy-affiliations {
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+.buoy-contact {
+  font-size: 0.9375rem;
+  margin-top: 0.5rem;
+}
+
+@media screen and (min-width: 769px) {
+  .buoy-authors {
+    font-size: 1.5rem;
+  }
+
+  .buoy-affiliations {
+    font-size: 1.2rem;
+  }
+
+  .buoy-contact {
+    font-size: 1.1rem;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .buoy-authors {
+    font-size: 1.125rem;
+  }
+
+  .buoy-contact {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+}
+
+.author-block {
+  display: inline-block;            /* never break inside a name */
+}
+
+/* The names link to each person's homepage. They stay white and are underlined under the
+   pointer. The contact address is always underlined, so it reads as a link on the video. The
+   focus ring is white with a dark band on both sides, so it shows on bright frames. */
+.buoy-authors a:hover,
+.buoy-contact a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.buoy-contact a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.buoy-authors a:focus-visible,
+.buoy-contact a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 6px rgba(4, 18, 36, 0.7);
+}
+
+/* ---------- Cover video ---------- */
+
+.buoy-hero .hero-video {
+  z-index: 0;                       /* under the overlay */
+}
+
+.buoy-hero .hero-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                /* Bulma's video{max-width:100%} would otherwise letterbox the clip */
+}
+
+/* Where Safari holds the video back (Low Power Mode), the script lays the clip over it as an
+   image, cropped the same way. */
+.buoy-hero .hero-video picture img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pause / play button in the bottom-right corner of the cover, above the section tabs. */
+.buoy-video-toggle {
+  position: absolute;
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background-color: rgba(4, 18, 36, 0.45);
+  color: #fff;
+  cursor: pointer;
+}
+
+.buoy-video-toggle[hidden] {
+  display: none;
+}
+
+.buoy-video-toggle:hover {
+  background-color: rgba(4, 18, 36, 0.65);
+}
+
+.buoy-video-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(4, 18, 36, 0.7);
+}
+
+.buoy-video-toggle svg {
+  display: block;
+}
+
+.buoy-video-toggle .buoy-icon-play,
+.buoy-video-toggle.is-paused .buoy-icon-pause {
+  display: none;
+}
+
+.buoy-video-toggle.is-paused .buoy-icon-play {
+  display: block;
+}
+
+/* ---------- Links bar, link buttons and section tabs ---------- */
+
+.hero.buoy-hero .buoy-bar,
+.hero.buoy-hero .buoy-tabs {
+  background-color: var(--navy);
+}
+
+.buoy-bar .icon {
+  margin-right: 0.3125rem;
+}
+
+/* Below 1024px the links are buttons in one row. */
+.buoy-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.buoy-links .link-block {
+  display: flex;                    /* no line-box slack around the buttons */
+}
+
+@media screen and (max-width: 768px) {
+  .buoy-links {
+    column-gap: 0.25rem;
+  }
+
+  .buoy-links .button.is-rounded {
+    font-size: 0.875rem;
+    height: 2.5rem;
+    padding-left: 0.625em;
+    padding-right: 0.5em;
+  }
+
+  .buoy-links .button .icon:first-child:not(:last-child) {
+    margin-left: calc(-0.25em - 1px);
+  }
+}
+
+/* Links without an address yet look the same but don't react to the pointer. */
+.buoy-hero a.navbar-item:not([href]),
+.buoy-links a.button:not([href]) {
+  cursor: default;
+}
+
+.hero.buoy-hero a.navbar-item:not([href]):hover {
+  background-color: transparent;
+}
+
+.buoy-links a.button.is-dark:not([href]):hover {
+  background-color: #363636;
+}
+
+/* Section tabs: 1.25rem from 1600px wide, scaling down to 0.9375rem at 1024px. They wrap to two
+   rows instead of scrolling sideways out of view. */
+.hero.buoy-hero .buoy-tabs {
+  font-size: clamp(0.9375rem, 0.382rem + 0.868vw, 1.25rem);
+}
+
+.buoy-tabs a {
+  padding-left: 0.7em;
+  padding-right: 0.7em;
+}
+
+.buoy-tabs ul {
+  flex-wrap: wrap;
+  flex-shrink: 1;                   /* Bulma's 0 keeps the list one line wide */
+  min-width: 0;
+}
+
+.hero.buoy-hero .buoy-tabs a:hover {
+  border-bottom-color: transparent;
+}
+
+/* Keyboard focus stays visible on the navy bars and the dark buttons. */
+.hero.buoy-hero .buoy-bar a.navbar-item:focus:not(:hover),
+.hero.buoy-hero .buoy-bar a.navbar-item:focus-within:not(:hover) {
+  background-color: transparent;
+}
+
+.buoy-bar .navbar-item:focus-visible,
+.buoy-tabs a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+.buoy-links a.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(4, 18, 36, 0.7);
+}
+
+/* ---------- Sections ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;        /* the section tabs glide to their section */
+  }
+}
+
+.buoy-section {
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+/* Section titles are Bulma's title is-1 (3rem); 2rem on phones. */
+.buoy-section .title {
+  text-wrap: balance;
+}
+
+@media screen and (max-width: 768px) {
+  .buoy-section .title.is-1 {
+    font-size: 2rem;
+  }
+}
+
+.buoy-prose {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* The overview paragraph right under the first figure: a little larger than the sections' text. */
+.buoy-lead {
+  max-width: 46rem;
+  margin: 2.5rem auto 0;
+  font-size: 1.25rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+@media screen and (max-width: 768px) {
+  .buoy-lead {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+}
+
+/* The overview figure, as wide as the container, with its caption below. */
+.buoy-teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A figure links to its largest image (to zoom in on phones); it looks like the plain figure. */
+.buoy-zoom {
+  display: block;
+  cursor: zoom-in;
+}
+
+.buoy-zoom:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+
+.buoy-teaser figcaption,
+.buoy-figure figcaption {
+  max-width: 46rem;
+  margin: 1rem auto 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Figures sit below a section's text, as wide as the section (960px on desktops). */
+.buoy-figure {
+  margin: 2rem auto 0;
+}
+
+.buoy-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Section videos ---------- */
+
+.buoy-clips {
+  margin: 2rem auto 0;
+}
+
+.buoy-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  background-color: #dfe6ea;        /* shows only until the poster loads */
+}
+
+.buoy-clip figcaption {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.buoy-clip-label {
+  display: block;
+  color: #363636;
+  font-family: var(--title-font);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Two portrait clips side by side. Column widths follow the clips' shapes (720 x 1198 and
+   720 x 1280), so both are the same height. On phones they stack. */
+.buoy-clips.is-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 24rem;
+}
+
+@media screen and (min-width: 769px) {
+  .buoy-clips.is-pair {
+    grid-template-columns: 1068fr 1000fr;
+    gap: 1.5rem;
+    max-width: 52rem;
+  }
+}
+
+/* A single landscape clip, a little narrower than the section. */
+.buoy-clips.is-single {
+  max-width: 44rem;
+}
+
+/* "Design in progress" note at the end of a section. */
+.buoy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin-top: 1.75rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.buoy-note::before {
+  content: '';
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background-color: var(--buoy-yellow);
+  box-shadow: 0 0 0 0.2em rgba(245, 197, 24, 0.3);
+}
+
+/* ---------- Team and collaborators ---------- */
+
+/* A 128px round photo above each name, as on Swim-out-of-Sim: four to a row for the team and
+   three for the collaborators from tablet width, two on phones. */
+.buoy-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+@media screen and (min-width: 769px) {
+  .buoy-people {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 2.25rem;
+  }
+
+  .buoy-people.is-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.buoy-people li {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.buoy-person-photo {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+}
+
+.buoy-person-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.12);   /* keeps the circle where a photo is white at its edge */
+}
+
+/* The NPS crest takes a photo's place, uncropped. */
+.buoy-person-photo.is-crest img {
+  border-radius: 0;
+  object-fit: contain;
+  box-shadow: none;
+}
+
+.buoy-dept {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.buoy-people a {
+  color: var(--link);
+}
+
+.buoy-people a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.buoy-people a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.buoy-subheading.title {
+  margin-top: 3.5rem;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+.footer a {
+  color: var(--link);
+  text-decoration: underline;       /* links don't rely on color alone */
+  text-underline-offset: 0.15em;
+}
+
+.footer a:hover {
+  color: #363636;
+}
