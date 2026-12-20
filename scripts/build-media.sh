@@ -80,6 +80,11 @@ for spec in barbara-block:165:890:218 hae-young-noh:474:673:220 kristen-davis:77
     -filter Lanczos -resize 256x256 -strip -quality 85 -interlace JPEG $P/$name.jpg
 done
 
+# Single portraits in fig/: converted to sRGB (they may carry a display profile) and cut square around the face.
+magick "fig/olivia velten-lomelin.png" -profile "/System/Library/ColorSync/Profiles/sRGB Profile.icc" \
+  -background white -flatten -crop 390x390+45+0 +repage -filter Lanczos -resize 256x256 -strip \
+  -quality 85 -interlace JPEG $P/olivia-velten-lomelin.jpg 2>/dev/null
+
 # Naval Postgraduate School crest (the shield at the top left of fig/collab ppl.png).
 magick "$TMP/collab.png" -crop 620x425+0+0 +repage -fuzz 4% -trim +repage -filter Lanczos -resize x256 \
   -strip "$TMP/nps.png"

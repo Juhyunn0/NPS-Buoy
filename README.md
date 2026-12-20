@@ -79,10 +79,15 @@ shows each person's photo and name with the same link, plus their department. Wh
 change it everywhere it appears in `index.html`.
 
 Photos are square JPEGs in `static/images/people/`. Juhyun Jung's and Mark Cutkosky's come from the
-Swim-out-of-Sim page; the others are cut from `fig/collab ppl.png` by `scripts/build-media.sh` (a square
-just inside each round photo). To add someone, save a square photo as `static/images/people/first-last.jpg`
-(at least 256 × 256), copy an `<li>` in the right `buoy-people` list, and add the name to the cover if they
-belong there. The team list has four to a row from tablet width; the collaborators list has three.
+Swim-out-of-Sim page; Olivia Velten-Lomelin's is cut from `fig/olivia velten-lomelin.png` and the others
+from `fig/collab ppl.png` (a square just inside each round photo), both by `scripts/build-media.sh`. To add
+someone, save a square photo as `static/images/people/first-last.jpg` (at least 256 × 256), copy an `<li>`
+in the right `buoy-people` list, and add the name to the cover if they belong there. The team list shows
+five to a row on desktops and three on tablets; the collaborators list three; phones two. A short last row
+is centered.
+
+Olivia Velten-Lomelin has no homepage or department on the page yet; a comment at her entry in
+`index.html` says how to add them.
 
 ## Sections
 

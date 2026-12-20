@@ -561,31 +561,42 @@ body {
 
 /* ---------- Team and collaborators ---------- */
 
-/* A 128px round photo above each name, as on Swim-out-of-Sim: four to a row for the team and
-   three for the collaborators from tablet width, two on phones. */
+/* A 128px round photo above each name, as on Swim-out-of-Sim. --cols people to a row: the team
+   five on desktops and three on tablets, the collaborators three; two on phones. A short last row
+   is centered. */
 .buoy-people {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 1rem;
+  --cols: 2;
+  --col-gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem var(--col-gap);
   margin-top: 2rem;
   text-align: center;
 }
 
 @media screen and (min-width: 769px) {
   .buoy-people {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --cols: 3;
     row-gap: 2.25rem;
   }
 
   .buoy-people.is-three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: 40rem;
     margin-left: auto;
     margin-right: auto;
   }
 }
 
+@media screen and (min-width: 1024px) {
+  .buoy-people:not(.is-three) {
+    --cols: 5;
+  }
+}
+
 .buoy-people li {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--col-gap)) / var(--cols));
+  min-width: 0;
   font-size: 1.125rem;
   line-height: 1.4;
   text-wrap: balance;
