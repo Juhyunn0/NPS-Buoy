@@ -86,8 +86,8 @@ in the right `buoy-people` list, and add the name to the cover if they belong th
 five to a row on desktops and three on tablets; the collaborators list three; phones two. A short last row
 is centered.
 
-Olivia Velten-Lomelin has no homepage or department on the page yet; a comment at her entry in
-`index.html` says how to add them.
+Olivia Velten-Lomelin has no homepage on the page yet; a comment at her entry in
+`index.html` says how to add one.
 
 ## Sections
 
